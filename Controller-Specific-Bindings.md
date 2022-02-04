@@ -169,3 +169,24 @@ controller_type : "knuckles"
 "/user/hand/right/input/thumbstick"
 
 ### Holographic 
+
+controller_type : "holographic_controller"
+
+#### Triggers (mode: "trigger")
+
+* "/user/hand/left/input/trigger"
+* "/user/hand/right/input/trigger"
+
+#### Buttons (mode: "button")
+
+* "/user/hand/left/input/grip"
+* "/user/hand/right/input/grip"
+* "/user/hand/left/input/application_menu"
+* "/user/hand/right/input/application_menu"
+* "/user/hand/left/input/trackpad"
+* "/user/hand/right/input/trackpad"
+
+#### Joysticks
+
+* "/user/hand/left/input/joystick"
+* "/user/hand/right/input/joystick"
