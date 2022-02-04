@@ -1,0 +1,1 @@
+Tamarin is a library to provide VR utilities on top of what JMonkeyEngine provides
