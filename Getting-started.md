@@ -11,6 +11,7 @@ You may optionally want the following (for 3D GUIs)
 - com.simsilica:lemur
 - com.simsilica:lemur-proto
 
+# Code
 
 A Tamarin project is based on top of the functionality in jme3-vr so should be booted up as described at [the jmonkey wiki](https://wiki.jmonkeyengine.org/docs/3.4/core/vr/virtualreality.html). 
 
@@ -64,3 +65,7 @@ Finally Tamarin provides a mechanism to bind the players hands (as reported via 
     }
 
 Tamarin/Models/basicHands_left.j3o and Tamarin/Models/basicHands_right.j3o are built in hand models, each with a reference texture. These hand models can be used freely, or you can start with the [blender files](https://github.com/oneMillionWorlds/Tamarin/tree/main/blenderFiles) to create your own
+
+# Complete Example
+
+A complete simple test project can be found at https://github.com/oneMillionWorlds/TamarinTestBed
