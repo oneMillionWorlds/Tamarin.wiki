@@ -2,7 +2,7 @@ This page contains details of typical controllers and what bindings are availabl
 
 # Options
 
-## "button"
+## Buttons
 
 Buttons can have the activation threshold and deactivation threshold configured
 
@@ -79,4 +79,93 @@ controller_type : oculus_touch
 * "/user/hand/left/input/grip"
 * "/user/hand/right/input/grip"
 
-#### Buttons
+#### Buttons (mode: "button")
+
+* "/user/hand/left/input/x"
+* "/user/hand/left/input/y"
+* "/user/hand/right/input/a"
+* "/user/hand/right/input/b"
+
+#### Joysticks
+
+* "/user/hand/left/input/joystick"
+* "/user/hand/right/input/joystick"
+
+### Vive
+
+controller_type : "vive_controller"
+
+#### Triggers (mode: "trigger")
+
+* "/user/hand/left/input/trigger"
+* "/user/hand/right/input/trigger"
+
+
+#### Buttons (mode: "button")
+
+* "/user/hand/left/input/grip"
+* "/user/hand/right/input/grip"
+* "/user/hand/right/input/application_menu"
+
+#### Joysticks
+
+* "/user/hand/left/input/trackpad"
+* "/user/hand/right/input/trackpad"
+
+### Vive cosmos
+
+controller_type" : "vive_cosmos_controller"
+
+#### Triggers (mode: "trigger")
+
+* "/user/hand/left/input/trigger"
+* "/user/hand/right/input/trigger"
+* "/user/hand/left/input/grip"
+* "/user/hand/right/input/grip"
+
+#### Buttons (mode: "button")
+
+* "/user/hand/left/input/x"
+* "/user/hand/left/input/y"
+* "/user/hand/right/input/a"
+* "/user/hand/right/input/b"
+* "/user/hand/left/input/bumper"
+* "/user/hand/right/input/bumper"
+
+#### Joysticks
+
+* "/user/hand/left/input/joystick"
+* "/user/hand/right/input/joystick"
+
+### Knuckles (Valve index)
+
+controller_type : "knuckles"
+
+#### Triggers (mode: "trigger")
+
+* "/user/hand/left/input/grip"
+* "/user/hand/left/input/finger/index"
+* "/user/hand/left/input/finger/middle"
+* "/user/hand/left/input/finger/ring"
+* "/user/hand/left/input/finger/pinky"
+* "/user/hand/left/input/trigger"
+* "/user/hand/right/input/grip"
+* "/user/hand/right/input/finger/index"
+* "/user/hand/right/input/finger/middle"
+* "/user/hand/right/input/finger/ring"
+* "/user/hand/right/input/finger/pinky"
+* "/user/hand/right/input/trigger"
+
+#### Buttons (mode: "button")
+
+* "/user/hand/left/input/a"
+* "/user/hand/left/input/b"
+* "/user/hand/right/input/a"
+* "/user/hand/right/input/b"
+
+#### Joysticks
+
+"/user/hand/left/input/thumbstick"
+"/user/hand/right/input/thumbstick"
+
+### Holographic 
