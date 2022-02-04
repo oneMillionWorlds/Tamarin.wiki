@@ -72,7 +72,7 @@ This is what it sounds like, a request for the controller to vibrate, it can be 
       "requirement": "optional"
     }
 
-### vector1, vector2, vector3
+### Vector1, Vector2, Vector3
 
 Vectors contain analogue data; be that the fractional pulling of a trigger, or the XY movement of a hat control
 
@@ -127,6 +127,122 @@ References to other files (paths relative to the action manifest) can be provide
 
 # Default bindings
 
+Default bindings files should be included that map actions for a particular controller.
+
+	{
+	  "action_manifest_version" : 0,
+	  "bindings": {
+		"/actions/main": {
+		  "haptics" : [
+			{
+			  "output" : "/actions/main/out/haptic",
+			  "path" : "/user/hand/left/output/haptic"
+			},
+			{
+			  "output" : "/actions/main/out/haptic",
+			  "path" : "/user/hand/right/output/haptic"
+			}
+		  ],
+		  "poses" : [
+			{
+			  "output" : "/actions/main/in/HandPoseLeft",
+			  "path" : "/user/hand/left/pose/raw"
+			},
+			{
+			  "output" : "/actions/main/in/HandPoseRight",
+			  "path" : "/user/hand/right/pose/raw"
+			}
+		  ],
+		  "skeleton": [
+			{
+			  "output" : "/actions/main/in/HandSkeletonLeft",
+			  "path" : "/user/hand/left/input/skeleton/left"
+			},
+			{
+			  "output" : "/actions/main/in/HandSkeletonRight",
+			  "path" : "/user/hand/right/input/skeleton/right"
+			}
+		  ],
+		  "sources" : [
+			{
+			  "inputs" : {
+				"click" : {
+				  "output" : "/actions/main/in/grip"
+				}
+			  },
+			  "mode" : "trigger",
+			  "path" : "/user/hand/left/input/grip"
+			},
+			{
+			  "inputs" : {
+				"click" : {
+				  "output" : "/actions/main/in/grip"
+				}
+			  },
+			  "mode" : "trigger",
+			  "path" : "/user/hand/right/input/grip"
+			},
+			{
+			  "inputs" : {
+				"click" : {
+				  "output" : "/actions/main/in/trigger"
+				}
+			  },
+			  "mode" : "trigger",
+			  "path" : "/user/hand/right/input/trigger"
+			},
+			{
+			  "inputs" : {
+				"click" : {
+				  "output" : "/actions/main/in/trigger"
+				}
+			  },
+			  "mode" : "trigger",
+			  "path" : "/user/hand/left/input/trigger"
+			},
+			{
+			  "inputs" : {
+				"east" : {
+				  "output" : "/actions/main/in/turnRight"
+				},
+				"north" : {
+				  "output" : "/actions/main/in/teleport"
+				},
+				"west" : {
+				  "output" : "/actions/main/in/turnLeft"
+				}
+			  },
+			  "mode" : "dpad",
+			  "parameters" : {
+				"deadzone_pct" : "75",
+				"overlap_pct" : "0",
+				"sticky" : "true",
+				"sub_mode" : "touch"
+			  },
+			  "path" : "/user/hand/left/input/joystick"
+			},
+			{
+			  "inputs" : {
+				"position" : {
+				  "output" : "/actions/main/in/walk"
+				}
+			  },
+			  "mode" : "joystick",
+			  "path" : "/user/hand/right/input/joystick"
+			}
+		  ]
+		}
+	  },
+	  "category" : "steamvr_input",
+	  "controller_type" : "oculus_touch",
+	  "description" : "Bindings for the for a oculusTouch controller",
+	  "name" : "Example application bindings for a oculusTouch controller",
+	  "options" : {},
+	  "simulated_actions" : []
+	}
+
+[Controller specific binding examples](Controller specific bindings) are documented in a separate page
+
 # Accessing actions within java
 
 ## Vibration
@@ -157,3 +273,24 @@ It is also possible to restrict the input to a particular hand by passing either
 
 ## Pose
 
+Poses (hand position and rotation) can be obtained as follows
+
+    getStateManager().getState(ActionBasedOpenVrState.class).getPose("/actions/main/in/HandPoseLeft")
+
+Note that the position and rotation may seen "surprising", it may be easier to [bind hands](bound-hands) and use the utility methods in there which will be less surprising.
+
+## Skeleton positions
+
+Skeletons are used for both animating the hand model and getting reference points for user finger positions (e.g. pushing buttons). 
+
+Tamarin provides mechanisms to get the raw bone positions (relative to the Pose's position)
+
+    getStateManager().getState(ActionBasedOpenVrState.class).getModelRelativeSkeletonPositions("/actions/main/in/HandSkeletonLeft")
+
+Or to mutate an armature (set of bones that controls a mesh's deformation
+
+    getStateManager().getState(ActionBasedOpenVrState.class).updateHandSkeletonPositions("/actions/main/in/HandSkeletonLeft", armature, HandMode.WITHOUT_CONTROLLER);
+
+Note the HandMode options, this controls weather the skeleton positions track where the fingers really are (i.e. holding a controller) or where the user probably wants them to be (i.e without controller) 
+
+It may be easier to [bind hands](bound-hands) and use the utility methods in there.
