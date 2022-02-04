@@ -241,7 +241,7 @@ Default bindings files should be included that map actions for a particular cont
 	  "simulated_actions" : []
 	}
 
-[Controller specific binding examples](Controller specific bindings) are documented in a separate page
+[Controller specific binding examples](controller-specific-bindings) are documented in a separate page
 
 # Accessing actions within java
 
