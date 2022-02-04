@@ -30,7 +30,7 @@ A Tamarin project is based on top of the functionality in jme3-vr so should be b
         }
     }
 
-At present jme3-vr does not support [Action Based Vr](wiki/Action-Based-Vr) (modern VR) but Tamarin patches that functionality into JMonkey when using OpenVr through the LWJGL implementation
+At present jme3-vr does not support [Action Based Vr](Action-Based-Vr) (modern VR) but Tamarin patches that functionality into JMonkey when using OpenVr through the LWJGL implementation
 
     @Override
     public void simpleInitApp(){
