@@ -1,6 +1,6 @@
 Grabbing is supported when [hands are bound](Bound-Hands), starting with an already bound hand grabbing can be activated as follows
 
-    boundHandLeft.setGrabAction("/actions/main/in/grip", node);
+    boundHand.setGrabAction("/actions/main/in/grip", node);
 
 This takes the name of the action that controlls grabbing (should be set in the [action manifest](Action-Based-Vr#action-manifest)) and a node that has things that has grabbable things attached to it (in a simple example this may be the root node).
 
