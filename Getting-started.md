@@ -36,6 +36,31 @@ At present jme3-vr does not support [Action Based Vr](Action-Based-Vr) (modern V
     public void simpleInitApp(){
         ActionBasedOpenVrState actionBasedOpenVrState = new ActionBasedOpenVrState();
         getStateManager().attach(actionBasedOpenVrState);
-        ....
+        ...
     }
 
+Once that state is bound it can be used to register an [Action manifest](Action-Based-Vr), this will bind the players real controllers (position, and button states) to "actions" within your application
+
+    @Override
+    public void simpleInitApp(){
+        ...
+        actionBasedOpenVrState.registerActionManifest(new File("openVr/actionManifest.json").getAbsolutePath(), "/actions/main" );
+        ...
+    }
+
+Finally Tamarin provides a mechanism to bind the players hands (as reported via a pose action in the manifest) to a hand model (as well as additional [Grabbing](grabbing) and [Picking](picking) actions)
+
+    @Override
+    public void simpleInitApp(){
+        ...
+        VRHandsAppState vrHandsAppState = new VRHandsAppState( assetManager, actionBasedOpenVrState );
+        getStateManager().attach(vrHandsAppState);
+
+        Spatial handLeft =assetManager.loadModel("Tamarin/Models/basicHands_left.j3o");
+        boundHandLeft = vrHandsAppState.bindHandModel("/actions/main/in/HandPoseLeft", "/actions/main/in/HandSkeletonLeft", handLeft, HandSide.LEFT);
+
+        Material mat = new Material(assetManager, "Common/MatDefs/Misc/Unshaded.j3md");
+        mat.setTexture("ColorMap", assetManager.loadTexture("Tamarin/Textures/basicHands_left_referenceTexture.png"));
+    }
+
+Tamarin/Models/basicHands_left.j3o and Tamarin/Models/basicHands_right.j3o are built in hand models, each with a reference texture. These hand models can be used freely, or you can start with the [blender files](https://github.com/oneMillionWorlds/Tamarin/tree/main/blenderFiles) to create your own
