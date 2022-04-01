@@ -15,6 +15,12 @@ You may optionally want the following (for 3D GUIs)
 
 A Tamarin project is based on top of the functionality in jme3-vr so should be booted up as described at [the jmonkey wiki](https://wiki.jmonkeyengine.org/docs/3.4/core/vr/virtualreality.html). 
 
+    /**
+    * The observerNode represents the origin of the players environment. It is not "where" the player is (as the player can physically move
+    * in their space, but it is what should be moved if you want to teleport the player or similar.
+    */
+    Node observerNode = new Node();
+
     public static void main(String[] args) {
         AppSettings settings = new AppSettings(true);
         settings.put(VRConstants.SETTING_VRAPI, VRConstants.SETTING_VRAPI_OPENVR_LWJGL_VALUE);
@@ -35,6 +41,11 @@ At present jme3-vr does not support [Action Based Vr](Action-Based-Vr) (modern V
 
     @Override
     public void simpleInitApp(){
+        rootNode.attachChild(observerNode);
+        observerNode.setLocalTranslation(0,0,10);
+        observerNode.lookAt(new Vector3f(0,0,0), Vector3f.UNIT_Y);
+        vrAppState.setObserver(observerNode);
+
         ActionBasedOpenVrState actionBasedOpenVrState = new ActionBasedOpenVrState();
         getStateManager().attach(actionBasedOpenVrState);
         ...
