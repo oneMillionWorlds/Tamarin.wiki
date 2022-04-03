@@ -9,3 +9,9 @@ Includes breaking changes in bold
 # 1.2.1
 
 - Check that a node is being using an an observer, raise helpful exception if not
+
+# 1.2.2
+
+- Fix bug where the hand pose velocity and rotational velocity were presented in the OpenVr coordinate system not the requested system
+- Provided the hand velocity from within the bound hand
+- Added support for climbing
