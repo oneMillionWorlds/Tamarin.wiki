@@ -91,6 +91,18 @@ controller_type : oculus_touch
 * "/user/hand/left/input/joystick"
 * "/user/hand/right/input/joystick"
 
+Note that these joysticks can also be used as a button
+
+`{
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/main/in/someAction"
+                  }
+               },
+               "mode" : "joystick",
+               "path" : "/user/hand/right/input/joystick"
+            }`
+
 ### Vive
 
 controller_type : "vive_controller"
