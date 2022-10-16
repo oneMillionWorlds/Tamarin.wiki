@@ -149,6 +149,18 @@ controller_type" : "vive_cosmos_controller"
 * "/user/hand/left/input/joystick"
 * "/user/hand/right/input/joystick"
 
+Note that these joysticks can also be used as a button
+
+`{
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/main/in/someAction"
+                  }
+               },
+               "mode" : "joystick",
+               "path" : "/user/hand/right/input/joystick"
+            }`
+
 ### Knuckles (Valve index)
 
 controller_type : "knuckles"
@@ -172,8 +184,10 @@ controller_type : "knuckles"
 
 * "/user/hand/left/input/a"
 * "/user/hand/left/input/b"
+* "/user/hand/left/input/trackpad"
 * "/user/hand/right/input/a"
 * "/user/hand/right/input/b"
+* "/user/hand/right/input/trackpad"
 
 #### Joysticks
 
