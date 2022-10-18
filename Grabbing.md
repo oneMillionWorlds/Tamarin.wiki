@@ -1,8 +1,8 @@
 Grabbing is supported when [hands are bound](Bound-Hands), starting with an already bound hand grabbing can be activated as follows
 
-    boundHand.setGrabAction("/actions/main/in/grip", node);
+    FunctionRegistration functionRegistration = boundHand.setGrabAction("/actions/main/in/grip", node);
 
-This takes the name of the action that controlls grabbing (should be set in the [action manifest](Action-Based-Vr#action-manifest)) and a node that has things that has grabbable things attached to it (in a simple example this may be the root node).
+This takes the name of the action that controls grabbing (should be set in the [action manifest](Action-Based-Vr#action-manifest)) and a node that has things that has grabbable things attached to it (in a simple example this may be the root node). When the action is to be removed (e.g. you've exited the level to the main menu) `functionRegistration.endFunction()` will end the function.
 
 Once this is done the hand will automatically respond to grab events. When the grab action is triggered [geometry picking](https://wiki.jmonkeyengine.org/docs/3.4/tutorials/beginner/hello_picking.html) will be used to find objects near the palm of the hand (specific pick points and distances can be configured via methods on the bound hands)
 
@@ -12,4 +12,10 @@ Red line indicates the origin of the palm, the red and pink lines show the lines
 
 ## Grab support
 
-If a spatial has a control of type AbstractGrabControl that control will be informed when a hand grabs it. AutoMovingGrabControl is a concrete implementation of that control which will actually move geometries based on being grabbed (see its javadoc for its requirements)
+If a spatial has a control of type AbstractGrabControl that control will be informed when a hand grabs it. Tamarin provided grab controls include:
+
+- **SnapToHandGrabControl** will move geometries based on being grabbed, on grab the item is "snapped" to a configured position. Good if the object should always be held a certain way
+- **RelativeMovingGrabControl** Like SnapToHandGrabControl will move geometries based on being grabbed, but does not "snap" them to a particular orientation in the hand. Good for large things that you might be moving around with the hand but don't have natural "handles"
+- **ParentRelativeMovingGrabControl** Accepts grabs on the object the control is attached to but actually moved the node passed to the control. Used for things like handles where the handle has the control attached to it can accepts grabs but the whole object actually moves (like RelativeMovingGrabControl does not "snap" to a position
+- **GrabEventControl** A simple function callback on grab
+- **ClimbingPointGrabControl** A point that when grabbed will lead to the player moving, rather than the grabbed object
