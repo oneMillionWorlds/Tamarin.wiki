@@ -14,13 +14,15 @@ Note that the hand model itself will have user data `"noPick" = true`, it may be
 
 **IF** [lemur](https://github.com/jMonkeyEngine-Contributions/Lemur/wiki) is on the classpath then additional functionality is available.
 
-A lemur click can be done as follows 
+Lemur clicking can be configured as follows 
 
-    boundHand.click_lemurSupport(node);
+    FunctionRegistration functionRegistration = setClickAction_lemurSupport("/actions/main/in/trigger", nodeToPickAgainst)
 
-This is likely to be in response to an [action](Action-Based-Vr) but that is not mandatory.
+This is likely to be in response to an [action](Action-Based-Vr) but that is not mandatory. (Note see https://github.com/oneMillionWorlds/Tamarin/wiki/Action-Based-Vr for info on registering "/actions/main/in/trigger") 
 
-The node should be a node that contains all the GUI geometries, in simple applications it could just be the root node but better performance will be experienced if a subset of the scene is included
+The node should be a node that contains all the GUI geometries, in simple applications it could just be the root node but better performance will be experienced if a subset of the scene is included.
+
+When the action (in this example "/actions/main/in/trigger") becomes true tamarin will simulate a click on the node for Lemur actions. Some Lemur components (like textfields and drop downs) have special Tamarin support to make them work nicely in VR; e.g. clicking on a textfields will open a hovering keyboard.
 
 ## Creating a 3d lemur gui
 
@@ -62,8 +64,8 @@ Adding a picking line
 
     @Override
     public void simpleInitApp(){
-    boundHand.attachPickLine(pickLine());
-    .....
+        FunctionRegistration functionRegistration = boundHand.attachPickLine(pickLine());
+        .....
     }
 
     private Spatial pickLine(){
@@ -88,7 +90,7 @@ Adding a picking line
 
 Or adding a pick marker. A pick marker shows a white sphere where the click would happen if a click were to be performed now
 
-    boundHand.setPickMarkerContinuous(node);
+    FunctionRegistration functionRegistration = boundHand.setPickMarkerContinuous(node);
 
 The node should be a node that contains all the GUI geometries, in simple applications it could just be the root node but better performance will be experienced if a subset of the scene is included
 
