@@ -11,6 +11,14 @@ You may optionally want the following (for 3D GUIs)
 - com.simsilica:lemur
 - com.simsilica:lemur-proto
 
+Tamarin itself is available on [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) so can be added as a dependency in gradle, maven or any other compatible build system. For example in gradle it would be includes as:
+
+`dependencies {`
+    `implementation 'com.onemillionworlds:tamarin:1.3'`
+`}`
+
+
+
 # Code
 
 A Tamarin project is based on top of the functionality in jme3-vr so should be booted up as described at [the jmonkey wiki](https://wiki.jmonkeyengine.org/docs/3.4/core/vr/virtualreality.html). 
