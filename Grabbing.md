@@ -19,3 +19,14 @@ If a spatial has a control of type AbstractGrabControl that control will be info
 - **ParentRelativeMovingGrabControl** Accepts grabs on the object the control is attached to but actually moved the node passed to the control. Used for things like handles where the handle has the control attached to it can accepts grabs but the whole object actually moves (like RelativeMovingGrabControl does not "snap" to a position
 - **GrabEventControl** A simple function callback on grab
 - **ClimbingPointGrabControl** A point that when grabbed will lead to the player moving, rather than the grabbed object
+
+## Restricted path grab support
+
+With GrabControls that extend AbstractRelativeMovingGrabControl it is possible to restrict the motion of the spatials to a path (Currently a straight line only). This could be useful for a physical slider control, where you can grab and slide it but it will only move along its slide path.
+
+    RelativeMovingGrabControl relativeGrabControl = new RelativeMovingGrabControl();
+    relativeGrabControl.restrictToPath(minPosition, maxPosition);
+
+The path is relative to the parent of the spatial with the GrabControl; this means you can chain multiple slideable pieces.
+
+An example of this can be seen in the [RestrictedLineGrabMovement example](https://github.com/oneMillionWorlds/TamarinTestBed/blob/main/src/main/java/example/RestrictedLineGrabMovement.java) 
