@@ -1,3 +1,24 @@
+# 1.4.3
+- Tweaks to what "pointing hand" means
+- Include information on how much a hand has moved in the AbstractGrabControl callbacks
+- Fix bug where the movePlayerFeetToPosition function didn't do anything (possibly JMonkey 3.6 introduced, but Tamarin was doing dodgy stuff)
+
+# 1.4.2
+- Allow a pre clenched hand to be "given" an item to hold
+- Quality of life improvements by making hand specific actions accessible from the BoundHand
+
+# 1.4.1
+- Allow AbstractGrabControlled nodes to be connected to non root nodes
+
+# 1.4 
+- Allowed hand ring menus items to be dynamic (recalculating on each opening)
+- Correct hand ring menus bug
+- Performance improvements for hand ring menus
+- All allow multiple nodes to be bound for lemur click detection
+- Support detecting when a user "clicks on nothing" (i.e. report clicks that don't hit anything as well as normal picks)
+- Allow grab controls to have their motion restrained to a line
+
+
 # 1.3
 - Improvements to grab (Use detection spheres rather than lines
 - Added TamarinUtilities with helper methods for moving and rotating the player (a non trivial task as the VR coordinate origin must be moved)
