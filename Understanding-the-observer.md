@@ -1,12 +1,4 @@
-JMonkey accepts either a camera (by default) or a spatial as the observer. Tamarin strongly recommends setting a node (that is attached to the root node directly) as the observer as many functions of Tamarin won't work correctly otherwise. It is also more conceptually clear to make it a node as it isn't used as a camera (i.e. it doesn't film anything).
-
-The observer is set by calling 
-
-        rootNode.attachChild(observerNode);
-
-        observerNode.setLocalTranslation(0,0,10);
-        observerNode.lookAt(new Vector3f(0,0,0), Vector3f.UNIT_Y);
-        vrAppState.setObserver(observerNode);
+Tamarin largely abstracts away the Observer, allowing you to simply move the players feet to a location or have them look in a direction (left and right only to avoid a VR world, real world mismatch). But advanced functionality (like if you really really want a VR world, real world mismatch) requires understanding the observer. The observer is a member within the `XrAppState`
 
 # What is the observer
 
