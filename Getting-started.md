@@ -14,7 +14,7 @@ You may optionally want the following (for 3D GUIs)
 Tamarin itself is available on [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) so can be added as a dependency in gradle, maven or any other compatible build system. For example in gradle it would be includes as:
 
     dependencies {
-        implementation 'com.onemillionworlds:tamarin:1.3'
+        implementation 'com.onemillionworlds:tamarin:2.0.0'
     }
 
 <sup>Check [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) for the most recent version</sub>
@@ -22,52 +22,62 @@ Tamarin itself is available on [maven central](https://mvnrepository.com/artifac
 
 # Code
 
-A Tamarin project is based on top of the functionality in jme3-vr so should be booted up as described at [the jmonkey wiki](https://wiki.jmonkeyengine.org/docs/3.4/core/vr/virtualreality.html). 
 
-    /**
-    * The observerNode represents the origin of the players environment. It is not "where" the player is (as the player 
-    * can physically move in their space), but it is what should be moved if you want to teleport the player or similar.
-    */
-    Node observerNode = new Node();
+`public class Main extends SimpleApplication{`
 
-    public static void main(String[] args) {
-        AppSettings settings = new AppSettings(true);
-        settings.put(VRConstants.SETTING_VRAPI, VRConstants.SETTING_VRAPI_OPENVR_LWJGL_VALUE);
-        VREnvironment env = new VREnvironment(settings);
-        env.initialize();
-        if (env.isInitialized()){
-            VRAppState vrAppState = new VRAppState(settings, env);
+    `public static void main(String[] args) {`
+        `AppSettings settings = new AppSettings(true);`
+        `settings.put("Renderer", AppSettings.LWJGL_OPENGL45); // OpenXR only supports relatively modern OpenGL`
+        `settings.setTitle("Tamarin OpenXR Example");`
+        `settings.setVSync(false); // don't want to VSync to the monitor refresh rate, we want to sync to the headset refresh rate`
 
-            Main app = new Main(vrAppState);
-            app.setLostFocusBehavior(LostFocusBehavior.Disabled);
-            app.setSettings(settings);
-            app.setShowSettings(false);
-            app.start();
-        }
-    }
+        `Main app = new Main();`
+        `app.setSettings(settings);`
+        `app.start();`
+    `}`
 
-At present jme3-vr does not support [Action Based Vr](Action-Based-Vr) (modern VR) but Tamarin patches that functionality into JMonkey when using OpenVr through the LWJGL implementation
+    `@Override`
+    `public void simpleInitApp(){`
+            `getStateManager().attach(new XrAppState());`
+           `//optionally add OpenXrActionState and VRHandsAppState here as well for extended functionality`
+    `}`
+}
 
-    @Override
-    public void simpleInitApp(){
-        rootNode.attachChild(observerNode);
-        observerNode.setLocalTranslation(0,0,10);
-        observerNode.lookAt(new Vector3f(0,0,0), Vector3f.UNIT_Y);
-        vrAppState.setObserver(observerNode);
-
-        ActionBasedOpenVrState actionBasedOpenVrState = new ActionBasedOpenVrState();
-        getStateManager().attach(actionBasedOpenVrState);
-        ...
-    }
-
-Once that state is bound it can be used to register an [Action manifest](Action-Based-Vr), this will bind the players real controllers (position, and button states) to "actions" within your application
+Actions (aka button presses, hand positions and skeletons) can be accessed by binding the OpenXrActionState 
 
     @Override
     public void simpleInitApp(){
         ...
-        actionBasedOpenVrState.registerActionManifest(new File("openVr/actionManifest.json").getAbsolutePath(), "/actions/main" );
+        getStateManager().attach(new OpenXrActionState(manifest());
         ...
     }
+
+The manifest should be specified in Java to define your actions (button presses etc) and what physical buttons they map to on controllers
+
+    public static ActionManifest manifest(){
+        Action openHandMenu = Action.builder()
+                .actionHandle(ActionHandles.OPEN_HAND_MENU)
+                .translatedName("Open Hand Menu")
+                .actionType(ActionType.BOOLEAN)
+                .withSuggestedBinding(OculusTouchController.PROFILE, OculusTouchController.pathBuilder().leftHand().thumbStickClick())
+                //other suggested bindings
+                .build();
+
+        //other actions
+
+        return ActionManifest.builder()
+                .withActionSet(ActionSet
+                        .builder()
+                        .name("main")
+                        .translatedName("Main Actions")
+                        .priority(1)
+                        .withAction(grip)
+                        //other actions
+                        .build()
+                ).build();
+    }
+
+These actions states can later be obtained with methods in the `OpenXrActionState`
 
 Finally Tamarin provides a mechanism to bind the players hands (as reported via a pose action in the manifest) to a hand model (as well as additional [Grabbing](grabbing) and [Picking](picking) actions)
 
@@ -75,23 +85,38 @@ Finally Tamarin provides a mechanism to bind the players hands (as reported via 
     public void simpleInitApp(){
         ...
         getStateManager().attach( new VRHandsAppState( handSpec() ) );
+        ...
     }
-    private HandSpec handSpec(){
+
+    public static HandSpec handSpec(){
         return HandSpec.builder(
-                "/actions/main/in/HandPoseLeft",
-                "/actions/main/in/HandSkeletonLeft",
-                "/actions/main/in/HandPoseRight",
-                "/actions/main/in/HandSkeletonRight")
-                .postBindLeft(leftHand ->
-                    leftHand.setGrabAction("/actions/main/in/grip", rootNode)
-                )
-                .postBindRight(rightHand ->
-                    rightHand.setGrabAction("/actions/main/in/grip", rootNode)
-                )
+                        ActionHandles.HAND_POSE,
+                        ActionHandles.HAND_POSE)
+                .build();
+
+    }
+
+Tamarin/Models/basicHands_left.j3o and Tamarin/Models/basicHands_right.j3o are built in hand models, each with a reference texture. These hand models can be used freely, or you can start with the [blender files](https://github.com/oneMillionWorlds/Tamarin/tree/main/blenderFiles) to create your own. If you do create your own you can specify them in the hand spec
+
+    public static HandSpec handSpec(){
+        return HandSpec.builder(
+                        ActionHandles.HAND_POSE,
+                        ActionHandles.HAND_POSE)
+                .leftHandModel("pathToLeftHandInResourcesFolder")
+                .rightHandModel("pathToRightHandInResourcesFolder")
+                .applyMaterialToLeftHand((hand, assetManager) -> {
+                    Material mat = new Material(assetManager, "Common/MatDefs/Misc/Unshaded.j3md");
+                    mat.setTexture("ColorMap", assetManager.loadTexture("path to your texture"));
+                    hand.setMaterial(mat);
+                })
+                .applyMaterialToRightHand((hand, assetManager) -> {
+                    Material mat = new Material(assetManager, "Common/MatDefs/Misc/Unshaded.j3md");
+                    mat.setTexture("ColorMap", assetManager.loadTexture("path to your texture"));
+                    hand.setMaterial(mat);
+                })
                 .build();
     }
 
-Tamarin/Models/basicHands_left.j3o and Tamarin/Models/basicHands_right.j3o are built in hand models, each with a reference texture. These hand models can be used freely, or you can start with the [blender files](https://github.com/oneMillionWorlds/Tamarin/tree/main/blenderFiles) to create your own
 
 # Complete Example
 
