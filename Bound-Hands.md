@@ -22,19 +22,18 @@ Tamarin/Models/basicHands_left.j3o and Tamarin/Models/basicHands_right.j3o are i
 
 ### Hand models from blender
 
-Starting from the [blender files](https://github.com/oneMillionWorlds/Tamarin/tree/main/blenderFiles) the j3o format hand models were created by exporting from blender in gltf format (aka .glb), loading those into an application (required org.jmonkeyengine:jme3-plugins) and then saving them back out with the BinaryExporter. j3o models load faster and so are better to include in your final project distribution than .glb
+Starting from the [blender files](https://github.com/oneMillionWorlds/Tamarin/tree/main/blenderFiles) the j3o format hand models were created by exporting from blender in gltf format (aka .glb) with +Y up setting, loading those into an application (required org.jmonkeyengine:jme3-plugins) and then saving them back out with the BinaryExporter. j3o models load faster and so are better to include in your final project distribution than .glb
 
 ## Coordinate systems
 
 ### Bulk hand coordinate system
 
-This is the coordinate system that the whole hand is pointing it, its zero is just in front of the thumb.
+This is the coordinate system that the whole hand is pointing it, its position and axes depend on the type of pose used to create the hand (aim or grip) but +x points "forwards" either along the aim line or along the line of a held sword.
 
 It's node can be obtained as 
 
     boundHand.getHandNode_xPointing()
 
-![x pointing coordinate system](https://github.com/oneMillionWorlds/Tamarin/blob/main/readmeResources/xPointingCoordinateSystem.png?raw=true)
 
 ### Palm coordinate system
 
