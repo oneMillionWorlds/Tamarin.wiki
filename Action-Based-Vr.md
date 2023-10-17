@@ -93,7 +93,7 @@ Default bindings files should be included that map actions for a particular cont
 Vibrations can be triggered as follows
 
     //Note that ActionHandles is assumed to be in User code as a useful constant used when registering the manifest, is isn't part of Tamarin
-    getStateManager().getState(OpenXrActionState.ID, OpenXrActionState.class).triggerHapticAction(Actions.HAPTIC, duration, frequency, amplitude) 
+    getStateManager().getState(OpenXrActionState.ID, OpenXrActionState.class).triggerHapticAction(ActionHandles.HAPTIC, duration, frequency, amplitude) 
 
 It is also possible to restrict the output to a particular hand by passing either "/user/hand/right" or "/user/hand/left" as an additional parameter
 
