@@ -1,3 +1,21 @@
+# 2.0.2
+- Publish the source as delomboked (rather than with lombok annotations) this stops IDEs complaining that the source and bytecode do not match
+
+# 2.0.1
+- Allow for DPAD style bindings to be used
+- Warn if VSync is enabled
+- Pipeline publish (So more reliable tagging)
+
+
+# 2.0.0
+- Move to OpemXR (from OpenVR). 
+- Include all new hand models and textures (for new OpenXR bones)
+
+
+# 1.5.0
+- Remove a number of long deprecated methods
+- Correct bug where TAMARIN_STOP_BUBBLING is not respeted during grab actions.
+
 # 1.4.3
 - Tweaks to what "pointing hand" means
 - Include information on how much a hand has moved in the AbstractGrabControl callbacks
