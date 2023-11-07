@@ -1,3 +1,6 @@
+# 2.1.0
+The XR_EXT_hand_tracking extension is no longer mandatory, with graceful hand model degradation instead of an exception if unavailable
+
 # 2.0.2
 - Publish the source as delomboked (rather than with lombok annotations) this stops IDEs complaining that the source and bytecode do not match
 
