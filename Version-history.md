@@ -1,3 +1,15 @@
+# 2.3
+- Support multiple viewports per eye (e.g. overlaid debug shapes or main menu obscuring scene)
+- Bug fix (6 Viewports) so Bloom filter (and other post processors) work correctly - solves flicker bug
+
+# 2.2
+- Support swapping hand models at run time
+- If hand bone tracking is unavailable estimate it if possible (using a grab action)
+- Further memory bug fixes
+
+# 2.1.6 
+- Assorted bug fixes to prevent memory errors on some runtimes
+
 # 2.1.0
 The XR_EXT_hand_tracking extension is no longer mandatory, with graceful hand model degradation instead of an exception if unavailable
 
