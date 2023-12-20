@@ -2,6 +2,8 @@ This is an advanced use case, allowing for overlay viewports to be applied to ea
 
 These overlay viewports are intrinsically drawn over (in front of) the primary viewport
 
+![HandWithOverlayViewport](https://github.com/oneMillionWorlds/Tamarin/assets/6330028/968aebcb-2f0d-4ad3-b85f-e2f226db2a0e)
+
 # Examples of when you might want to use this
 
 * Debug shapes (e.g. a physics engine might draw debug shapes to show where the physics objects truly are)
