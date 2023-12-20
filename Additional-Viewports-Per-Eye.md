@@ -24,6 +24,11 @@ The AdditionalViewportRequest builder can be given additional properties to conf
 
 The returned ViewportConfigurator has methods to change the viewport configuration (e.g. adding post processors) or remove it.
 
+Note that just like all additional root nodes the node must be updated by user code, ensure the the following are called (after any spatial changes are made)
+
+    additionalRootNode.updateLogicalState(tpf);
+    additionalRootNode.updateGeometricState();
+
 ## Why can't Tamarin just be given a viewport
 
 Tamarin needs to fully own the viewport creation process, this is because there are actually 6 viewports (2 eyes triple buffered) that are used in sequence to properly talk to the OpenXr swapchain
