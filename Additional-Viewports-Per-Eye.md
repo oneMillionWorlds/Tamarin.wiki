@@ -6,7 +6,7 @@ These overlay viewports are intrinsically drawn over (in front of) the primary v
 
 # Examples of when you might want to use this
 
-* Debug shapes (e.g. a physics engine might draw debug shapes to show where the physics objects truly are)
+* Debug shapes (e.g. a physics engine might draw debug shapes to show where the physics objects truly are. Or the hand joints and attachment points might be rendered on the hand, as in this screenshot) that show without being occluded by the main scene.
 * A "seeing through walls radar" effect; where some outline of an object might be placed in the 3D world where the true object is and that gets overlaid on the main view.
 * A pause menu UI that should be rendered even if its technically occluded by the main scene
 
