@@ -25,25 +25,25 @@ Tamarin itself is available on [maven central](https://mvnrepository.com/artifac
 # Code
 
 
-`public class Main extends SimpleApplication{`
+    public class Main extends SimpleApplication{
+    
+        public static void main(String[] args) {
+            AppSettings settings = new AppSettings(true);
+            settings.put("Renderer", AppSettings.LWJGL_OPENGL45); // OpenXR only supports relatively modern OpenGL
+            settings.setTitle("Tamarin OpenXR Example");
+            settings.setVSync(false); // don't want to VSync to the monitor refresh rate, we want to sync to the headset refresh rate
+    
+            Main app = new Main();
+            app.setSettings(settings);
+            app.start();
+        }
 
-    `public static void main(String[] args) {`
-        `AppSettings settings = new AppSettings(true);`
-        `settings.put("Renderer", AppSettings.LWJGL_OPENGL45); // OpenXR only supports relatively modern OpenGL`
-        `settings.setTitle("Tamarin OpenXR Example");`
-        `settings.setVSync(false); // don't want to VSync to the monitor refresh rate, we want to sync to the headset refresh rate`
-
-        `Main app = new Main();`
-        `app.setSettings(settings);`
-        `app.start();`
-    `}`
-
-    `@Override`
-    `public void simpleInitApp(){`
-            `getStateManager().attach(new XrAppState());`
-           `//optionally add OpenXrActionState and VRHandsAppState here as well for extended functionality`
-    `}`
-}
+        @Override
+        public void simpleInitApp(){
+                getStateManager().attach(new XrAppState());
+               //optionally add OpenXrActionState and VRHandsAppState here as well for extended functionality
+        }
+    }
 
 Actions (aka button presses, hand positions and skeletons) can be accessed by binding the OpenXrActionState 
 
