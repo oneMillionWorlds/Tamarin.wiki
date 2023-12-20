@@ -1,0 +1,30 @@
+This is an advanced use case, allowing for overlay viewports to be applied to each eye that can render additional scenes to be overlaid on the main scene.
+
+These overlay viewports are intrinsically drawn over (in front of) the primary viewport
+
+# Examples of when you might want to use this
+
+* Debug shapes (e.g. a physics engine might draw debug shapes to show where the physics objects truly are)
+* A "seeing through walls radar" effect; where some outline of an object might be placed in the 3D world where the true object is and that gets overlaid on the main view.
+* A pause menu UI that should be rendered even if its technically occluded by the main scene
+
+# How you set up additional viewports
+
+Call (once, probably in the initialisation of your application or an AppState `xrAppState#addAdditionalViewport` to give it the root node for this additional scene. It most likely won't be _the_ root node, but an additional one for this scene
+
+        viewportConfigurator = xrAppState.addAdditionalViewport(AdditionalViewportRequest.builder(additionalRootNode).build());
+
+The AdditionalViewportRequest builder can be given additional properties to configure how the viewport is produced, including
+
+* What type of viewport (pre, main, post)
+* What to clearFlags to use (colour, depth, stencil)
+* How to configure the viewport after creation (e.g. adding post processors)
+
+The returned ViewportConfigurator has methods to change the viewport configuration (e.g. adding post processors) or remove it.
+
+## Why can't Tamarin just be given a viewport
+
+Tamarin needs to fully own the viewport creation process, this is because there are actually 6 viewports (2 eyes triple buffered) that are used in sequence to properly talk to the OpenXr swapchain
+
+
+
