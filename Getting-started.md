@@ -11,6 +11,8 @@ You may optionally want the following (for 3D GUIs)
 - com.simsilica:lemur
 - com.simsilica:lemur-proto
 
+Do not include the jme3-vr dependency, that is an alternative older OpenVR implementation that Tamarin wholly replaces.
+
 Tamarin itself is available on [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) so can be added as a dependency in gradle, maven or any other compatible build system. For example in gradle it would be includes as:
 
     dependencies {
