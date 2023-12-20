@@ -14,7 +14,7 @@ These overlay viewports are intrinsically drawn over (in front of) the primary v
 
 Call (once, probably in the initialisation of your application or an AppState `xrAppState#addAdditionalViewport` to give it the root node for this additional scene. It most likely won't be _the_ root node, but an additional one for this scene
 
-        viewportConfigurator = xrAppState.addAdditionalViewport(AdditionalViewportRequest.builder(additionalRootNode).build());
+    viewportConfigurator = xrAppState.addAdditionalViewport(AdditionalViewportRequest.builder(additionalRootNode).build());
 
 The AdditionalViewportRequest builder can be given additional properties to configure how the viewport is produced, including
 
