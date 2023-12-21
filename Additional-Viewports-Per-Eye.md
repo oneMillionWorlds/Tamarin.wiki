@@ -33,5 +33,6 @@ Note that just like all additional root nodes the node must be updated by user c
 
 Tamarin needs to fully own the viewport creation process, this is because there are actually 6 viewports (2 eyes triple buffered) that are used in sequence to properly talk to the OpenXr swapchain
 
+# Example
 
-
+See [AdditionalViewportExampleState](https://github.com/oneMillionWorlds/TamarinTestBed/blob/main/src/main/java/example/AdditionalViewportExampleState.java) for a full example of this
