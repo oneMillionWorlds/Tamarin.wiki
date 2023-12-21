@@ -58,7 +58,7 @@ This is a request for the controller to vibrate, it can be further configured (f
 
 Floats contain analogue data, e.g. the fractional pulling of a trigger
 
-## Vector2f
+### Vector2f
 
 These contain 2D analogue data, e.g. the position of a thumb stick
 
@@ -80,6 +80,22 @@ The skeleton bones are actually part of the Pose and do not need to be registere
 The skeleton is the fine movement of the hands; indicating individual bone position. The provided bones will always be the same bones that are detailed at https://registry.khronos.org/OpenXR/specs/1.0/html/xrspec.html#convention-of-hand-joints. The bone names are not explicitly defined in OpenXR but the expected names for bone armatures are in the Tamarin class BoneMappings. They can also be changed from the default values there.
 
 Note that the bones are "surprising", they are not connected to each other parent child style but are all independent. If you want to create your own hand models it may be best to start with the bones provided in the https://github.com/oneMillionWorlds/Tamarin/tree/main/blenderFiles
+
+
+### Dpads
+
+Tamarin has the bindings for using thumb sticks like dpads (e.g. thumb stick left -> a button click) but this is not yet that well supported by runtimes. A more well supported appproach is to the use Tamarin's SyntheticDPad. This class allows you to update it with the Vector2f of a thumb stick and have it calculate a DPad like response
+
+
+    SyntheticDPad movementDpad = new SyntheticDPad();
+
+    @Override
+    public void update(float tpf){
+        movementDpad.updateRawAction(openXrActionState.getVector2fActionState(ActionHandles.MOVEMENT_DPAD));
+        BooleanActionState leftAction = movementDpad.east();
+        //use leftAction as if it was a normal Action
+    }
+
  
 # Default bindings
 
