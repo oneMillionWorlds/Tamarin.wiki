@@ -39,3 +39,5 @@ When in this mode it is normal to attach a pick line and have a pick marker to s
 Just like `setFingerTipPressDetection` these methods all return a `FunctionRegistration` which can be used to later remove the behaviour if desired.
 
 FingerTipPressDetection and point and click interaction can be used together without issue; allowing the end user to decide how best they want to interact with your UI.
+
+A simple example of this can be seen in the [MenuExampleState](https://github.com/oneMillionWorlds/TamarinTestBed/blob/main/src/main/java/example/MenuExampleState.java) and a more complicated example in [AdvancedLemurTestState](https://github.com/oneMillionWorlds/TamarinTestBed/blob/main/src/main/java/example/AdvancedLemurTestState.java)
