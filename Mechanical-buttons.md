@@ -1,4 +1,4 @@
-Mechanical buttons are a specialised form of touch control (or technically a series of nodes that use a touch control. The idea is to create pressable buttons. 
+Mechanical buttons are a specialised form of touch control (or technically a series of nodes that use a touch control. The idea is to create pressable buttons. They will also respond to pick line based interaction. 
 
 ![Simple mechanical toggles](https://github.com/oneMillionWorlds/Tamarin/assets/6330028/bf2576bd-80ed-4ce4-af40-472947118415)
 
@@ -64,3 +64,7 @@ Note that the mechanicalToggle has 4 states; FULLY_OFF, TOGGLED_ON, TRANSITIONIN
     ObservableValueSubscription<Boolean> majorEventsSubscription = mechanicalToggle.subscribeToOnOffEvents()
 
 The Observable style can give more predicable update times (you choose where in your update cycle that button events are processed) but do require more set up.
+
+#Desktop Mouse Interaction
+
+While Tamarin is a VR library it aims to not get in the way of dual form factor applications. If you are using Lemur both the MechanicalButton and MechanicalToggle will respond to mouse button clicks.
