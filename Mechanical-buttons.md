@@ -59,7 +59,7 @@ These allow a subscription to changes to be obtained that can be periodically po
     }
 
 
-Note that the mechanicalToggle has 4 states; FULLY_OFF, TOGGLED_ON, TRANSITIONING_OFF, TRANSITIONING_ON. It is possible to only listen to major state changes (FULLY_OFF and TOGGLED_ON):
+Note that the mechanicalToggle has 4 states; FULLY_OFF, TOGGLED_ON, TRANSITIONING_OFF, TRANSITIONING_ON. It is possible to only listen to major state changes (ON and OFF):
 
     ObservableValueSubscription<Boolean> majorEventsSubscription = mechanicalToggle.subscribeToOnOffEvents()
 
