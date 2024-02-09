@@ -1,7 +1,7 @@
 # 2.4.1 
 Improvements to MechanicalToggles & MechanicalButtons 
 
-#2.4 
+# 2.4 
 - Add MechanicalToggles & MechanicalButtons
 
 # 2.3
