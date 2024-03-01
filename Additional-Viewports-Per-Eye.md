@@ -10,6 +10,12 @@ These overlay viewports are intrinsically drawn over (in front of) the primary v
 * A "seeing through walls radar" effect; where some outline of an object might be placed in the 3D world where the true object is and that gets overlaid on the main view.
 * A pause menu UI that should be rendered even if its technically occluded by the main scene
 
+This is equivalent to the desktop scenario where you might do this
+
+    Viewport overlay = renderManager.createMainView("overlay", camera)
+    overlay.setClearFlags(false, true, false);
+    overlay.attachScene(overlayRootNode);
+
 # How you set up additional viewports
 
 Call (once, probably in the initialisation of your application or an AppState `xrAppState#addAdditionalViewport` to give it the root node for this additional scene. It most likely won't be _the_ root node, but an additional one for this scene
