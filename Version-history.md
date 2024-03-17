@@ -1,3 +1,8 @@
+# 2.5.0
+- Support for MSAA (Multi-Sampling Anti-Aliasing)
+- Allow the hands to be transfered to a custom root node (for use when menus are being shown in an overlay viewport)
+- Support removing a listener on a Mechanical button within its own callback
+
 # 2.4.1 
 Improvements to MechanicalToggles & MechanicalButtons 
 
