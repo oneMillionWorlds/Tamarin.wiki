@@ -2,5 +2,5 @@ Because Tamarin uses some LWJGL dependencies as does jMonkeyEngine it's importan
 
 | Tamarin Version | jMonkeyEngine Version | LWJGL version (provided by JME) | Notes                                 |
 |-----------------|----------------|---------------|---------------------------------------|
-| 2.0-2.4.1         | 3.5.1-3.6.1    | 3.3.1         | 3.6.1 tested, other versions presumed |
-| 2.5             | 3.7.0          | 3.3.3         | Not yet released                      |
+| 2.0-2.5.0        | 3.5.1-3.6.1    | 3.3.1         | 3.6.1 tested, other versions presumed |
+| 2.6             | 3.7.0          | 3.3.3         | Not yet released                      |
