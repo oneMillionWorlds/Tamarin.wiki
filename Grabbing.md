@@ -1,6 +1,8 @@
 Grabbing is supported when [hands are bound](Bound-Hands), starting with an already bound hand grabbing can be activated as follows
 
-    FunctionRegistration functionRegistration = boundHand.setGrabAction("/actions/main/in/grip", node);
+    FunctionRegistration functionRegistration = boundHand.setGrabAction(ActionConstants.GRIP_STRENGTH, node);
+
+(ActionConstants.GRIP_STRENGTH being a constant previously declared in user code and registered in the action manifest)
 
 This takes the name of the action that controls grabbing (should be set in the [action manifest](Action-Based-Vr#action-manifest)) and a node that has things that has grabbable things attached to it (in a simple example this may be the root node). When the action is to be removed (e.g. you've exited the level to the main menu) `functionRegistration.endFunction()` will end the function.
 
