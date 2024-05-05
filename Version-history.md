@@ -1,3 +1,7 @@
+# 2.5.1
+- Add tutorial mode into Mechanical toggles (where normal behaviour can be replaced by a separate listener. Potentially for tutorial modes
+- DeferredAttachmentService can now use multiple threads 
+
 # 2.5.0
 - Support for MSAA (Multi-Sampling Anti-Aliasing)
 - Allow the hands to be transfered to a custom root node (for use when menus are being shown in an overlay viewport)
