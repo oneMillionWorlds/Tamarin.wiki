@@ -1,3 +1,7 @@
+# 2.6.0-beta1
+
+Compatible with JME 3.7.0. Upgrade of LWJGL to 3.3.3
+
 # 2.5.1
 - Add tutorial mode into Mechanical toggles (where normal behaviour can be replaced by a separate listener. Potentially for tutorial modes
 - DeferredAttachmentService can now use multiple threads 
