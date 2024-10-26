@@ -1,6 +1,10 @@
+# 2.6.0
+- Official release for compatible with JME 3.7.0
+- Desktop simulation (Allowing the VR hands, handset buttons and VR head to be simulated from the mouse and keyboard - to make for an easier development experience (without taking the headset off and on constantly)
+
 # 2.6.0-beta1
 
-Compatible with JME 3.7.0. Upgrade of LWJGL to 3.3.3
+- Compatible with JME 3.7.0. Upgrade of LWJGL to 3.3.3
 
 # 2.5.1
 - Add tutorial mode into Mechanical toggles (where normal behaviour can be replaced by a separate listener. Potentially for tutorial modes
