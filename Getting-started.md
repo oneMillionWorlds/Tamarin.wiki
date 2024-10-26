@@ -41,7 +41,7 @@ Tamarin itself is available on [maven central](https://mvnrepository.com/artifac
         @Override
         public void simpleInitApp(){
                 getStateManager().attach(new XrAppState());
-               //optionally add OpenXrActionState and VRHandsAppState here as well for extended functionality
+               //optionally add XrActionAppState and VRHandsAppState here as well for extended functionality
         }
     }
 
@@ -50,7 +50,7 @@ Actions (aka button presses, hand positions and skeletons) can be accessed by bi
     @Override
     public void simpleInitApp(){
         ...
-        getStateManager().attach(new OpenXrActionState(manifest());
+        getStateManager().attach(new XrActionAppState(manifest());
         ...
     }
 
@@ -79,7 +79,7 @@ The manifest should be specified in Java to define your actions (button presses 
                 ).build();
     }
 
-These actions states can later be obtained with methods in the `OpenXrActionState`
+These actions states can later be obtained with methods in the `XrActionAppState`
 
 Finally Tamarin provides a mechanism to bind the players hands (as reported via a pose action in the manifest) to a hand model (as well as additional [Grabbing](grabbing) and [Picking](picking) actions)
 
