@@ -35,5 +35,19 @@ An example of this can be seen in the [RestrictedLineGrabMovement example](https
 
 ![image](https://github.com/user-attachments/assets/2e75c466-b1db-49d1-9837-25515f129763)
 
+It is also possible to make spatials snap to points when the hand moves them close (for example gear positions on a manual gear stick)
+
+        RelativeMovingGrabControl grabControl = new RelativeMovingGrabControl();
+        grabControl.setSnapToPoints(new SnapToConfiguration(List.of(
+                new SnapToLocalPoint(first, snapToDistance),
+                new SnapToLocalPoint(second, snapToDistance),
+                new SnapToLocalPoint(third, snapToDistance),
+                new SnapToLocalPoint(fourth, snapToDistance),
+                new SnapToLocalPoint(fifth, snapToDistance),
+                new SnapToLocalPoint(sixth, snapToDistance)),
+                onSnapCallback,
+                onUnSnapCallback
+                ));
+
 ![image](https://github.com/user-attachments/assets/79b7dea9-e985-478e-ba18-45641e0131ae)
 
