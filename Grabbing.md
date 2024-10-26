@@ -24,11 +24,16 @@ If a spatial has a control of type AbstractGrabControl that control will be info
 
 ## Restricted path grab support
 
-With GrabControls that extend AbstractRelativeMovingGrabControl it is possible to restrict the motion of the spatials to a path (Currently a straight line only). This could be useful for a physical slider control, where you can grab and slide it but it will only move along its slide path.
+With GrabControls that extend AbstractRelativeMovingGrabControl it is possible to restrict the motion of the spatials to a path (Can be any user defined path or volume). This could be useful for a physical slider control, where you can grab and slide it but it will only move along its slide path.
 
     RelativeMovingGrabControl relativeGrabControl = new RelativeMovingGrabControl();
-    relativeGrabControl.restrictToPath(minPosition, maxPosition);
+    relativeGrabControl.setGrabMoveRestriction(new RestrictToLocalLine(minPosition, maxPosition));
 
-The path is relative to the parent of the spatial with the GrabControl; this means you can chain multiple slideable pieces.
+The path can be relative to the parent of the spatial with the GrabControl; this means you can chain multiple slideable pieces. Or it can be global
 
 An example of this can be seen in the [RestrictedLineGrabMovement example](https://github.com/oneMillionWorlds/TamarinTestBed/blob/main/src/main/java/example/RestrictedLineGrabMovement.java) 
+
+![image](https://github.com/user-attachments/assets/2e75c466-b1db-49d1-9837-25515f129763)
+
+![image](https://github.com/user-attachments/assets/79b7dea9-e985-478e-ba18-45641e0131ae)
+
