@@ -16,7 +16,7 @@ Do not include the jme3-vr dependency, that is an alternative older OpenVR imple
 Tamarin itself is available on [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) so can be added as a dependency in gradle, maven or any other compatible build system. For example in gradle it would be includes as:
 
     dependencies {
-        implementation 'com.onemillionworlds:tamarin:2.?.?'
+        implementation 'com.onemillionworlds:tamarin:3.?.?'
     }
 
 <sup>Check [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) for the most recent version</sub>
