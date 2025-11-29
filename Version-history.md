@@ -1,3 +1,7 @@
+# 3.0.0
+- Add android support
+- Improve hand simulation where runtime does not supply hand bone positions
+
 # 2.6.0
 - Official release for compatible with JME 3.7.0
 - Desktop simulation (Allowing the VR hands, handset buttons and VR head to be simulated from the mouse and keyboard - to make for an easier development experience (without taking the headset off and on constantly)
