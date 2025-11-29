@@ -5,6 +5,7 @@ In your project you will need at least the following dependencies
 - org.jmonkeyengine:jme3-core
 - org.jmonkeyengine:jme3-lwjgl3
 - org.jmonkeyengine:jme3-desktop
+- com.onemillionworlds:tamarin
 
 You may optionally want the following (for 3D GUIs)
 
