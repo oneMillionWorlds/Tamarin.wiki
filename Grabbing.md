@@ -47,8 +47,7 @@ It is also possible to make spatials snap to points when the hand moves them clo
                 new SnapToLocalPoint(fourth, snapToDistance),
                 new SnapToLocalPoint(fifth, snapToDistance),
                 new SnapToLocalPoint(sixth, snapToDistance)),
-                onSnapCallback,
-                onUnSnapCallback
+                snapChangeCallback
                 ));
 
 ![image](https://github.com/user-attachments/assets/79b7dea9-e985-478e-ba18-45641e0131ae)
