@@ -4,4 +4,4 @@ Because Tamarin uses some LWJGL dependencies as does jMonkeyEngine it's importan
 |-----------------|----------------|---------------|---------------------------------------|
 | 2.0-2.5.0        | 3.5.1-3.6.1    | 3.3.1         | 3.6.1 tested, other versions presumed |
 | 2.6-2.7             | 3.7.0          | 3.3.3         |                       |
-| 2.8             | 3.8.0          | 3.3.6         |                       |
+| 2.8             | 3.8.0-3.9.0          | 3.3.6         |                       |
