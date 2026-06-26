@@ -5,4 +5,4 @@ Because Tamarin uses some LWJGL dependencies as does jMonkeyEngine it's importan
 | 2.0-2.5.0       | 3.5.1-3.6.1    | 3.3.1         | 3.6.1 tested, other versions presumed |
 | 2.6-2.7         | 3.7.0          | 3.3.3         |                       |
 | 2.8-3.1         | 3.8.0-3.9.0    | 3.3.6         |                       |
-| 3.2 (planned)   | 3.10.0 (planned)| 3.4.1         |  Moved to EGL binding only (as ANGLE brings EGL to windows)  |
+| 3.2 (planned)   | 3.10.0 (planned)| 3.4.1  | Moved to EGL binding only (as ANGLE brings EGL to windows) |
