@@ -17,7 +17,7 @@ The example below uses [Renthyl](https://github.com/codex128/Renthyl/wiki) to pr
             Renthyl.initialize(this);
             fg = Renthyl.forward(getAssetManager());
 
-            XrBaseAppState vrAppState = getStateManager().getState(XrBaseAppState.ID, XrBaseAppState.class);
+            XrBaseAppState xrAppState = getStateManager().getState(XrBaseAppState.ID, XrBaseAppState.class);
 
             xrAppState.setMainViewportConfiguration(vp -> {
                 vp.setPipeline(fg);

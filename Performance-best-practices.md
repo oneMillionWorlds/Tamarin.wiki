@@ -20,8 +20,8 @@ Then later:
     DeferredAttachmentService deferredAttachmentService = getStateManager().getState(DeferredAttachmentService.ID, DeferredAttachmentService.class);
     
     deferredAttachmentService.attachWhenReady(nodeToAttachTo, () -> {
-         return buildComplexScene()
-    }
+         return buildComplexScene();
+    });
 
 The deferredAttachmentService will:
 

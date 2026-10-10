@@ -32,19 +32,19 @@ See https://registry.khronos.org/OpenXR/specs/1.0/html/xrspec.html#semantic-path
                         .build()
                 ).build();
 
-        getStateManager().attach(new OpenXrActionState(manifest, ActionSets.MAIN));
+        getStateManager().attach(new XrActionAppState(manifest, ActionSets.MAIN));
 
 ## Action sets
 
-Action sets are groups of actions, that can be turned on and off as a group each tick. This may provide a way to group actions that make sense in one section of your application but not another,  or you may find it easier to just have one action set that is always active. In any case OpenVr must be informed of the active action set(s), 
+Action sets are groups of actions, that can be turned on and off as a group each tick. This may provide a way to group actions that make sense in one section of your application but not another,  or you may find it easier to just have one action set that is always active. In any case OpenXR must be informed of the active action set(s), 
 
 The active action sets can be set when first registering the action manifest
 
-    getStateManager().attach(new OpenXrActionState(......, "main" )
+    getStateManager().attach(new XrActionAppState(......, "main" ));
 
 Or later
 
-    actionBasedOpenVrState.setActiveActionSet("main");
+    xrActionAppState.setActiveActionSets("main");
 
 ## Actions
 
@@ -84,7 +84,7 @@ Note that the bones are "surprising", they are not connected to each other paren
 
 ### Dpads
 
-Tamarin has the bindings for using thumb sticks like dpads (e.g. thumb stick left -> a button click) but this is not yet that well supported by runtimes. A more well supported appproach is to the use Tamarin's SyntheticDPad. This class allows you to update it with the Vector2f of a thumb stick and have it calculate a DPad like response
+Tamarin has the bindings for using thumb sticks like dpads (e.g. thumb stick left -> a button click) but this is not yet that well supported by runtimes. A more well supported approach is to use Tamarin's SyntheticDPad. This class allows you to update it with the Vector2f of a thumb stick and have it calculate a DPad like response
 
 
     SyntheticDPad movementDpad = new SyntheticDPad();
@@ -92,34 +92,37 @@ Tamarin has the bindings for using thumb sticks like dpads (e.g. thumb stick lef
     @Override
     public void update(float tpf){
         movementDpad.updateRawAction(openXrActionState.getVector2fActionState(ActionHandles.MOVEMENT_DPAD));
-        BooleanActionState leftAction = movementDpad.east();
-        //use leftAction as if it was a normal Action
+        BooleanActionState rightAction = movementDpad.east();
+        //use rightAction as if it was a normal Action
     }
 
  
 # Default bindings
 
-Default bindings files should be included that map actions for a particular controller. These are the calls `.withSuggestedBinding(OculusTouchController.PROFILE, OculusTouchController.pathBuilder().leftHand().thumbStickClick())` from the earlier example
+Suggested bindings should be included that map actions for each controller you want to support. These are the calls `.withSuggestedBinding(OculusTouchController.PROFILE, OculusTouchController.pathBuilder().leftHand().thumbStickClick())` from the earlier example
 
 
 # Accessing actions within java
+
+The examples below get the `XrActionBaseAppState` (rather than the PCVR specific `XrActionAppState` or Android specific `XrActionAndroidAppState`) so the same code works on PCVR, Android and in [Desktop Simulation](Desktop-Simulation)
 
 ## Vibration
 
 Vibrations can be triggered as follows
 
     //Note that ActionHandles is assumed to be in User code as a useful constant used when registering the manifest, is isn't part of Tamarin
-    getStateManager().getState(OpenXrActionState.ID, OpenXrActionState.class).triggerHapticAction(ActionHandles.HAPTIC, duration, frequency, amplitude) 
+    getStateManager().getState(XrActionBaseAppState.ID, XrActionBaseAppState.class).triggerHapticAction(ActionHandles.HAPTIC, duration, frequency, amplitude) 
 
 It is also possible to restrict the output to a particular hand by passing either "/user/hand/right" or "/user/hand/left" as an additional parameter
 
 ## Booleans
 
 Booleans are mapped to digital actions within java and can be accessed as follows
-    //Note that ActionHandles is assumed to be in User code as a useful constant used when registering the manifest, is isn't part of Tamarin
-    getStateManager().getState(OpenXrActionState.ID, OpenXrActionState.class).getBooleanActionState(Actions.FIRE_WEAPON) 
 
-It is also possible to restrict the input to a particular hand by passing either `HandSide.LEFT.restrictToInputString` or `HandSide.LEFT.restrictToInputString` as an additional parameter
+    //Note that ActionHandles is assumed to be in User code as a useful constant used when registering the manifest, is isn't part of Tamarin
+    getStateManager().getState(XrActionBaseAppState.ID, XrActionBaseAppState.class).getBooleanActionState(ActionHandles.FIRE_WEAPON) 
+
+It is also possible to restrict the input to a particular hand by passing either `HandSide.LEFT.restrictToInputString` or `HandSide.RIGHT.restrictToInputString` as an additional parameter
 
 ## Float, Vector2f
 
@@ -128,8 +131,11 @@ Other actions are similar
 ## Pose
 
 Poses (hand position and rotation) can be obtained as follows
+
     //Note that ActionHandles is assumed to be in User code as a useful constant used when registering the manifest, is isn't part of Tamarin
-    getStateManager().getState(OpenXrActionState.ID, OpenXrActionState.class).getPose(ActionHandles.POSE)
+    getStateManager().getState(XrActionBaseAppState.ID, XrActionBaseAppState.class).getPose_worldRelative(ActionHandles.HAND_POSE, HandSide.LEFT)
+
+This returns an `Optional<PoseActionState>`, which will be empty if the hand isn't currently being tracked. `getPose_worldRelative` gives the pose in the JME world coordinate system, there is also `getPose(action, handSide, stageRelative)` which gives it relative to the [observer](Understanding-the-observer)
 
 ## Skeleton positions
 
@@ -138,8 +144,8 @@ Skeletons are used for both animating the hand model and getting reference point
 Tamarin provides mechanisms to get the raw bone positions (relative to the Pose's position)
 
     //Note that ActionHandles is assumed to be in User code as a useful constant used when registering the manifest, is isn't part of Tamarin
-    getStateManager().getState(OpenXrActionState.ID, OpenXrActionState.class).getSkeleton(ActionHandles.POSE, HandSide.LEFT)
+    getStateManager().getState(XrActionBaseAppState.ID, XrActionBaseAppState.class).getSkeleton(ActionHandles.HAND_POSE, HandSide.LEFT)
 
 Note that the skeleton is in the frame of reference of the pose (i.e. the bones are relative to the pose position and rotation)
 
-There is a utility method OpenXrActionState.updateHandSkeletonPositions that can control an armature for a hand model but it may be easier to use the Tamarin [bound hand functionality](bound-hands)
+There is a utility method XrActionBaseAppState.updateHandSkeletonPositions that can control an armature for a hand model but it may be easier to use the Tamarin [bound hand functionality](bound-hands)

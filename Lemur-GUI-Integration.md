@@ -17,7 +17,7 @@ These UI elements should always be in the 3D world, not layered over the viewpor
 Tamarin can handle touches with the finger tip
 
     vrHands.getHandControls().forEach(h -> {
-         h.setFingerTipPressDetection(rootNode, false, ActionHandles.HAPTIC, 0.1);
+         h.setFingerTipPressDetection(rootNode, false, ActionHandles.HAPTIC, 0.1f);
     });   
        
 When registered like this any finger tip touches on buttons (on thing with click listeners) will trigger them as if they were clicked and a haptic vibration will be triggered

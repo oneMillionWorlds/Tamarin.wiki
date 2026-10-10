@@ -21,11 +21,11 @@ Within this module you can refer to most Tamarin functionality but the app state
 
 ### pcvr-launcher 
 
-This should be a very small module that represents the entry point of your application and will look similar to [Getting started (Desktop)](https://github.com/oneMillionWorlds/Tamarin/wiki/Getting-started-(Desktop)). It's job is to attach XrAppState (pcvr version of XrBaseAppState), XrActionAppState (pcvr version of XrActionBaseAppState) and VRHandsAppState
+This should be a very small module that represents the entry point of your application and will look similar to [Getting started (Desktop)](https://github.com/oneMillionWorlds/Tamarin/wiki/Getting-started-(Desktop)). Its job is to attach XrAppState (pcvr version of XrBaseAppState), XrActionAppState (pcvr version of XrActionBaseAppState) and VRHandsAppState
 
 ### android launcher 
 
-This should be a very small module that represents the entry point of your application and will look similar to [Getting started (Android)](https://github.com/oneMillionWorlds/Tamarin/wiki/Getting-started-(Android)). It's job is to attach XrAndroidAppState (desktop version of XrBaseAppState), XrActionAndroidAppState(android version of XrActionBaseAppState) and VRHandsAppState
+This should be a very small module that represents the entry point of your application and will look similar to [Getting started (Android)](https://github.com/oneMillionWorlds/Tamarin/wiki/Getting-started-(Android)). Its job is to attach XrAndroidAppState (android version of XrBaseAppState), XrActionAndroidAppState(android version of XrActionBaseAppState) and VRHandsAppState
 
 ### Summary
 

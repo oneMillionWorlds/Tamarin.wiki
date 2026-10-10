@@ -1,4 +1,4 @@
-Tamarin largely abstracts away the Observer, allowing you to simply move the players feet to a location or have them look in a direction (left and right only to avoid a VR world, real world mismatch). But advanced functionality (like if you really really want a VR world, real world mismatch) requires understanding the observer. The observer is a member within the `XrAppState`
+Tamarin largely abstracts away the Observer, allowing you to simply move the players feet to a location or have them look in a direction (left and right only to avoid a VR world, real world mismatch). But advanced functionality (like if you really really want a VR world, real world mismatch) requires understanding the observer. The observer is a member within the `XrBaseAppState` (see `getObserver()`, `setObserverPosition(...)` and `setObserverRotation(...)`)
 
 # What is the observer
 

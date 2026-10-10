@@ -17,11 +17,11 @@ The XrActionAppState and XrAppState have base classes XrActionBaseAppState and X
 
 In the `Action.builder()` desktop simulation keys can be specified
 
-These take a hand side that is generating the action, the keyboard button to simulate it and if it is a toggle. Toggle meaning if the keyboard button controls if the action flickers on then off (good for a trigger) or toggles between on and off states (good for a grip, or button intended to be held in VR)
+These take a hand side that is generating the action, the keyboard button to simulate it and if it is a toggle. Toggle meaning if the keyboard button toggles between on and off states (true, good for a grip, or button intended to be held in VR) or flickers on then off (false, good for a trigger)
 
 Example:
 
-   .withDesktopSimulationKeyTrigger(HandSide.LEFT, new KeyTrigger(KeyInput.KEY_F1), true)
+    .withDesktopSimulationKeyTrigger(HandSide.LEFT, new KeyTrigger(KeyInput.KEY_F1), true)
 
 The pose does not need to be selected here (it is separately simulated), haptics cannot be simulated, and 2D actions are currently not supported. 
 
@@ -77,7 +77,7 @@ Full Manifest:
 
 # Use the Simulated App states
 
-DesktopSimulatingXrAppState and DesktopSimulatingXrActionAppState can be used to instantiate VR-like behaviour where XrAppState and XrActionAppStat would be used in VR. 
+DesktopSimulatingXrAppState and DesktopSimulatingXrActionAppState can be used to instantiate VR-like behaviour where XrAppState and XrActionAppState would be used in VR. 
 
         AppSettings settings = new AppSettings(true);
         settings.setTitle("Tamarin OpenXR Example");
@@ -98,6 +98,6 @@ DesktopSimulatingXrAppState and DesktopSimulatingXrActionAppState can be used to
         app.start();
 
 
-#Full example
+# Full example
 
 A full example can be found in the [Tamarin Test Bed](https://github.com/oneMillionWorlds/TamarinTestBed/blob/main/src/main/java/example/MainVrSimulationMode.java)

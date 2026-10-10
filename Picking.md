@@ -8,7 +8,7 @@ Picking is supported when [hands are bound](Bound-Hands), starting with an alrea
 
 This will return a standard [CollisionResults](https://wiki.jmonkeyengine.org/docs/3.4/tutorials/beginner/hello_picking.html) that can be iterated through to find the object of interest.
 
-Note that the hand model itself will have user data `"noPick" = true`, it may be sensible to ignore any picked geometies with this userdata
+Note that the hand model itself will have user data `BoundHand.NO_PICK` (`"TAMARIN_NO_PICK"`) = true, it may be sensible to ignore any picked geometries with this userdata. `BoundHand.firstNonSkippedHit(collisionResults)` will do this for you
 
 # Lemur clicking
 
@@ -16,13 +16,13 @@ Note that the hand model itself will have user data `"noPick" = true`, it may be
 
 Lemur clicking can be configured as follows 
 
-    FunctionRegistration functionRegistration = setClickAction_lemurSupport("/actions/main/in/trigger", nodeToPickAgainst)
+    FunctionRegistration functionRegistration = boundHand.setClickAction_lemurSupport(ActionHandles.TRIGGER, nodeToPickAgainst)
 
-This is likely to be in response to an [action](Action-Based-Vr) but that is not mandatory. (Note see https://github.com/oneMillionWorlds/Tamarin/wiki/Action-Based-Vr for info on registering "/actions/main/in/trigger") 
+(Note see https://github.com/oneMillionWorlds/Tamarin/wiki/Action-Based-Vr for info on registering actions like ActionHandles.TRIGGER) 
 
 The node should be a node that contains all the GUI geometries, in simple applications it could just be the root node but better performance will be experienced if a subset of the scene is included.
 
-When the action (in this example "/actions/main/in/trigger") becomes true tamarin will simulate a click on the node for Lemur actions. Some Lemur components (like textfields and drop downs) have special Tamarin support to make them work nicely in VR; e.g. clicking on a textfields will open a hovering keyboard.
+When the action (in this example ActionHandles.TRIGGER) becomes true tamarin will simulate a click on the node for Lemur actions. Some Lemur components (like textfields and drop downs) have special Tamarin support to make them work nicely in VR; e.g. clicking on a textfields will open a hovering keyboard.
 
 ## Creating a 3d lemur gui
 

@@ -12,13 +12,13 @@ These overlay viewports are intrinsically drawn over (in front of) the primary v
 
 This is equivalent to the desktop scenario where you might do this
 
-    Viewport overlay = renderManager.createMainView("overlay", camera)
+    ViewPort overlay = renderManager.createMainView("overlay", camera);
     overlay.setClearFlags(false, true, false);
     overlay.attachScene(overlayRootNode);
 
 # How you set up additional viewports
 
-Call (once, probably in the initialisation of your application or an AppState `xrAppState#addAdditionalViewport` to give it the root node for this additional scene. It most likely won't be _the_ root node, but an additional one for this scene
+Call (once, probably in the initialisation of your application or an AppState) `xrAppState#addAdditionalViewport` to give it the root node for this additional scene. It most likely won't be _the_ root node, but an additional one for this scene
 
     viewportConfigurator = xrAppState.addAdditionalViewport(AdditionalViewportRequest.builder(additionalRootNode).build());
 
@@ -30,7 +30,7 @@ The AdditionalViewportRequest builder can be given additional properties to conf
 
 The returned ViewportConfigurator has methods to change the viewport configuration (e.g. adding post processors) or remove it.
 
-Note that just like all additional root nodes the node must be updated by user code, ensure the the following are called (after any spatial changes are made)
+Note that just like all additional root nodes the node must be updated by user code, ensure the following are called (after any spatial changes are made)
 
     additionalRootNode.updateLogicalState(tpf);
     additionalRootNode.updateGeometricState();

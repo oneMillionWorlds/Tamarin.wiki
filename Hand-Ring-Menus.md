@@ -7,7 +7,7 @@ As a less common hand function they do not have a convenience method on the Boun
             topMenuItems.add(new MenuLeaf<>(colouredBox1, "Red Box"));
             topMenuItems.add(new MenuLeaf<>(colouredBox2, "Cyan Box"));
 
-            HandRingMenuFunction<String> handRingMenuFunction = new HandRingMenuFunction<>(topMenuItems, this::acceptSelection, "/actions/main/in/openHandMenu");
+            HandRingMenuFunction<String> handRingMenuFunction = new HandRingMenuFunction<>(topMenuItems, this::acceptSelection, ActionHandles.OPEN_HAND_MENU);
             FunctionRegistration functionRegistration = hand.addFunction(handRingMenuFunction);
             activeFunctionRegistrations.add(functionRegistration); //<-- Remembering the functionRegistration so it can be deregistered on appState removal
         });

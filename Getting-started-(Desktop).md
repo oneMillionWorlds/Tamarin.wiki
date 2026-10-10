@@ -14,13 +14,13 @@ You may optionally want the following (for 3D GUIs)
 
 Do not include the jme3-vr dependency, that is an alternative older OpenVR implementation that Tamarin wholly replaces.
 
-Tamarin itself is available on [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) so can be added as a dependency in gradle, maven or any other compatible build system. For example in gradle it would be includes as:
+Tamarin itself is available on [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) so can be added as a dependency in gradle, maven or any other compatible build system. For example in gradle it would be included as:
 
     dependencies {
         implementation 'com.onemillionworlds:tamarin:3.?.?'
     }
 
-<sup>Check [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) for the most recent version</sub>
+<sup>Check [maven central](https://mvnrepository.com/artifact/com.onemillionworlds/tamarin) for the most recent version</sup>
 
 
 # Code
@@ -46,18 +46,25 @@ Tamarin itself is available on [maven central](https://mvnrepository.com/artifac
         }
     }
 
-Actions (aka button presses, hand positions and skeletons) can be accessed by binding the OpenXrActionState 
+Actions (aka button presses, hand positions and skeletons) can be accessed by attaching the XrActionAppState (the second parameter is the action set that should start active)
 
     @Override
     public void simpleInitApp(){
         ...
-        getStateManager().attach(new XrActionAppState(manifest());
+        getStateManager().attach(new XrActionAppState(manifest(), "main"));
         ...
     }
 
 The manifest should be specified in Java to define your actions (button presses etc) and what physical buttons they map to on controllers
 
     public static ActionManifest manifest(){
+        Action handPose = Action.builder()
+                .actionHandle(ActionHandles.HAND_POSE)
+                .translatedName("Hand Pose")
+                .actionType(ActionType.POSE)
+                .withSuggestAllKnownAimPoseBindings()
+                .build();
+
         Action openHandMenu = Action.builder()
                 .actionHandle(ActionHandles.OPEN_HAND_MENU)
                 .translatedName("Open Hand Menu")
@@ -74,13 +81,16 @@ The manifest should be specified in Java to define your actions (button presses 
                         .name("main")
                         .translatedName("Main Actions")
                         .priority(1)
-                        .withAction(grip)
+                        .withAction(handPose)
+                        .withAction(openHandMenu)
                         //other actions
                         .build()
                 ).build();
     }
 
-These actions states can later be obtained with methods in the `XrActionAppState`
+(ActionHandles is a class of constants in your own code, not part of Tamarin, e.g. `public static final ActionHandle HAND_POSE = new ActionHandle("main", "hand_pose");`)
+
+These actions states can later be obtained with methods in the `XrActionAppState` (or its base class `XrActionBaseAppState`, see [Action Based VR](Action-Based-Vr))
 
 Finally Tamarin provides a mechanism to bind the players hands (as reported via a pose action in the manifest) to a hand model (as well as additional [Grabbing](grabbing) and [Picking](picking) actions)
 

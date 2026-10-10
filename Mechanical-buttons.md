@@ -1,4 +1,4 @@
-Mechanical buttons are a specialised form of touch control (or technically a series of nodes that use a touch control. The idea is to create pressable buttons. They will also respond to pick line based interaction. 
+Mechanical buttons are a specialised form of touch control (or technically a series of nodes that use a touch control). The idea is to create pressable buttons. They will also respond to pick line based interaction. 
 
 ![Simple mechanical toggles](https://github.com/oneMillionWorlds/Tamarin/assets/6330028/bf2576bd-80ed-4ce4-af40-472947118415)
 
@@ -20,7 +20,7 @@ Mechanical toggles have two stable states; on and off. Each time they are fully 
 
      Geometry button = (Geometry)getApplication().getAssetManager().loadModel("Models/buttons/redHexagon.j3o");
      MechanicalToggle mechanicalToggle = new MechanicalToggle(button, ButtonMovementAxis.NEGATIVE_Z, 0.04f, 0.03f, 0.2f);
-     mechanicalToggle.addPressListener((toggleState) -> System.out.println("State is " + toggleState)));
+     mechanicalToggle.addPressListener((toggleState) -> System.out.println("State is " + toggleState));
      node.attachChild(mechanicalToggle);
 
 # Observing state changes
@@ -33,20 +33,20 @@ The mechanical buttons can have listeners attached to them
 
     mechanicalButton.addPressListener(() -> System.out.println("pressed"));
 
-    mechanicalToggle.addPressListener((toggleState) -> System.out.println("State is " + toggleState)));
+    mechanicalToggle.addPressListener((toggleState) -> System.out.println("State is " + toggleState));
 
 These instantly call the callbacks when the buttons are interacted with
 
 ## Observable Value subscriptions
 
-These allow a subscription to changes to be obtained that can be periodically polled for new events (probably within an update loop
+These allow a subscription to changes to be obtained that can be periodically polled for new events (probably within an update loop)
 
     ObservableEventSubscription mechanicalButtonChanges = mechanicalButton.subscribeToPressEvents();
 
     ObservableValueSubscription<ToggleState> toggleState = mechanicalToggle.subscribeToPressEvents();
 
     //later within an update loop
-    void update(tpf){
+    void update(float tpf){
        if (mechanicalButtonChanges.checkHasChanged()){
            //make some action
        }
@@ -65,6 +65,6 @@ Note that the mechanicalToggle has 4 states; FULLY_OFF, TOGGLED_ON, TRANSITIONIN
 
 The Observable style can give more predicable update times (you choose where in your update cycle that button events are processed) but do require more set up.
 
-#Desktop Mouse Interaction
+# Desktop Mouse Interaction
 
 While Tamarin is a VR library it aims to not get in the way of dual form factor applications. If you are using Lemur both the MechanicalButton and MechanicalToggle will respond to mouse button clicks.

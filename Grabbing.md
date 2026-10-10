@@ -18,7 +18,7 @@ If a spatial has a control of type AbstractGrabControl that control will be info
 
 - **SnapToHandGrabControl** will move geometries based on being grabbed, on grab the item is "snapped" to a configured position. Good if the object should always be held a certain way
 - **RelativeMovingGrabControl** Like SnapToHandGrabControl will move geometries based on being grabbed, but does not "snap" them to a particular orientation in the hand. Good for large things that you might be moving around with the hand but don't have natural "handles"
-- **ParentRelativeMovingGrabControl** Accepts grabs on the object the control is attached to but actually moved the node passed to the control. Used for things like handles where the handle has the control attached to it can accepts grabs but the whole object actually moves (like RelativeMovingGrabControl does not "snap" to a position
+- **ParentRelativeMovingGrabControl** Accepts grabs on the object the control is attached to but actually moves the node passed to the control. Used for things like handles where the handle has the control attached to it and accepts grabs but the whole object actually moves (like RelativeMovingGrabControl does not "snap" to a position)
 - **GrabEventControl** A simple function callback on grab
 - **ClimbingPointGrabControl** A point that when grabbed will lead to the player moving, rather than the grabbed object
 

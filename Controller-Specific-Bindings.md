@@ -7,7 +7,6 @@ The currently known controllers are:
 * GoogleDaydreamController
 * HtcProVive (For buttons on the headset itself)
 * HtcViveController
-* OculusTouchController
 * KhronosSimpleController (example controller from the makers of OpenXR)
 * MixedRealityMotionController
 * OculusGoController
